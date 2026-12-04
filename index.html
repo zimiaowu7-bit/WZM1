@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b22"><title>跨年酒格测试｜今晚你是哪一格？</title><style>
+:root{--bg:#111b22;--panel:#1b2b33;--gold:#e8bd78;--mint:#8dd8c8;--muted:#a9b9bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#603b43 0,transparent 38%),radial-gradient(ellipse at 0 45%,#16434b 0,transparent 45%),var(--bg);color:#f6f0e6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:760px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.16em}.gold{color:var(--gold)}section{display:none}section.on{display:block}.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--mint);letter-spacing:.24em;font-size:12px}.hero h1{font-size:clamp(42px,10vw,72px);line-height:1.1;margin:18px 0}.hero h1 span{color:var(--gold)}p{line-height:1.85;color:#d2dcda}.stamp,.card{border:1px solid #61747a;background:#182830dd;padding:20px;margin:20px 0;border-radius:5px}.stamp b{color:var(--gold);letter-spacing:.12em}.btn{padding:14px 20px;border:1px solid var(--gold);background:var(--gold);color:#172128;font-weight:800;border-radius:4px;cursor:pointer}.btn.alt{background:transparent;color:var(--gold)}.progress{height:4px;background:#30434a;margin:28px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}.muted{color:var(--muted);font-size:12px}.qnum{color:var(--mint);font-size:12px;letter-spacing:.16em}.question{font-size:clamp(23px,5vw,32px);line-height:1.5}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opt{text-align:left;padding:16px;background:var(--panel);border:1px solid #425861;color:#f7f0e5;border-radius:5px;line-height:1.7;cursor:pointer}.opt:hover{border-color:var(--gold)}.opt b{color:var(--gold);margin-right:10px}.resultname{font-size:clamp(42px,10vw,66px);color:var(--gold);margin:12px 0}.card h3{font-size:13px;color:var(--gold);letter-spacing:.12em;margin:0 0 10px}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{border:1px solid #537b7b;color:var(--mint);padding:6px 10px;border-radius:99px;font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.foot{text-align:center;color:#7f9297;font-size:11px;margin-top:40px}@media(max-width:520px){.options{grid-template-columns:1fr}.wrap{padding:18px 16px}}
+</style></head><body><main class="wrap"><div class="top"><b class="gold">酒格研究所 · NEW YEAR EDITION</b><span>VOL. 01</span></div>
+<section id="home" class="on"><div class="hero"><div class="eyebrow">A NIGHT TO REMEMBER</div><h1>今晚，<br>你是哪一格<span>？</span></h1><p>从第一轮碰杯到零点之后，十二个瞬间，记录你在朋友面前最自然的反应。测测你的跨年酒格，再找一个真正合拍的酒搭子。</p><div class="stamp"><b>测的不是酒量，是你的今晚状态。</b><div class="muted">12 道情境题 · 16 种酒格 · 好友默契测试</div></div><button class="btn" id="start">开启今晚的酒格档案 ↗</button><p class="muted">本测试仅供娱乐与互动，不构成心理测评或人格诊断。未成年人请勿饮酒。</p></div></section>
+<section id="quiz"><div class="progress"><i id="bar"></i></div><div class="qnum" id="num"></div><h2 class="question" id="question"></h2><div class="options" id="options"></div></section>
+<section id="result"><div class="qnum">YOUR NEW YEAR PROFILE</div><div class="resultname" id="name"></div><div class="gold" id="drink"></div><div class="tags" id="tags"></div><div class="card"><h3>你的酒格画像</h3><p id="desc"></p></div><div class="card"><h3>今晚的你</h3><p id="scene"></p></div><div class="card"><h3>专属调酒风味灵感</h3><p id="flavor"></p><p class="muted">配方仍需调酒师打样核验；本页不提供酒精摄入建议。</p></div><div class="card" id="matecard" hidden><h3>你们的酒搭子默契</h3><p id="mate"></p></div><div class="actions"><button class="btn" id="invite">邀请朋友测默契</button><button class="btn alt" id="copy">复制我的酒格</button><button class="btn alt" id="again">重新测试</button></div><p class="muted">邀请链接只包含本次选项编码，不收集个人身份信息。</p></section><div class="foot">每一杯都有自己的风味，每一次相聚都值得封藏。<br>理性饮酒 · 未成年人请勿饮酒</div></main>
+<script>
+const Q=[
+["离见面还有一小时，你最期待今晚什么？",["今晚喝什么？想尝一杯没试过的风味。","想挨着朋友坐，把去年没聊完的话接着讲。","希望认识几个新朋友，散场还能约下次。","想卡着零点举杯，痛快和今年说再见。"]],
+["刚到酒吧，整桌还空着，你挑哪个位置？",["灯下那张椅子，今晚这身值得好好出片。","靠过道，喜欢的歌一响就能起身。","沙发最里面，想先安静坐一会儿。","靠窗，已经想好今晚朋友圈配什么文案。"]],
+["好朋友刚坐下就说：「这一年过得太累了。」你会？",["先给TA倒杯水，坐近一点听TA慢慢说。","开个玩笑：「恭喜，明年又有新关卡了。」","认真告诉TA：「你把最难的事扛过来了，我真佩服你。」","接一句自己的经历，把大家都拉进话题。"]],
+["第一轮酒刚上桌，你会？",["先尝一口，认真辨认里面的香气。","招呼大家摆好姿势，先拍几张合照。","直接说出自己的口味偏好，不盲目跟风。","想起去年聚会喝过的味道，和朋友聊起来。"]],
+["一场桌游结束，你输了。你会？",["笑着说刚才是热身，下一局认真来。","给赢家鼓掌，再提议加赛一局。","复盘刚才哪一步判断失误。","夸一句对方赢得漂亮，顺手把气氛接住。"]],
+["真心话大冒险轮到你，你会？",["选真心话，说出一个藏了很久的小秘密。","选大冒险，直接上场完成挑战。","不想勉强自己，坦然选择跳过或换题。","主动加码，盲抽一个挑战。"]],
+["离零点还有二十分钟，你突然想起什么？",["想再试试另一种风味，慢慢等零点。","第二场去哪儿？已经开始张罗续摊。","想起一句话，准备写下来留给明年的自己。","看一眼时间，盘算散场路线和回家安排。"]],
+["全场开始倒数，你在做什么？",["镜头对着朋友，记录一起跨年的瞬间。","站起来跟着音乐跳，拉朋友一起加入。","安静举杯，享受这一刻。","招呼还没融入的人一起倒数。"]],
+["喊完「一」，你心里是什么感觉？",["这一秒太值得记住了，想再细品一会儿。","开心到停不下来，还想继续热闹。","突然有点感慨，想对朋友说句真心话。","终于跨年了，今晚到这里刚刚好。"]],
+["群里有人问：「跨完了，接下来呢？」你想发什么？",["再开一局！这次换个玩法。","本局跨年通关，明天睡到自然醒。","门口那家还亮着灯，有人想吃口热的吗？","我先撤啦，今晚已经很开心了。"]],
+["快散场了，有人问明年还一起跨年吗？你会？",["约啊，明年还来试试新酒、新味道。","当然，明年我来组局，大家都别缺席。","还来这儿吧，明年再拍一张同样的合照。","约。不过下次咱们找个能好好聊天的地方。"]],
+["如果把今晚封存，明年再打开，你想放进去什么？",["一张风味记录卡，记下今晚尝到的新味道。","一张大家笑得很夸张的合照。","一段语音，把今晚想说的话留给明年的自己。","一张回家路上的照片，记住散场时的心情。"]]
+];
+const K=[
+["酒蒙子","怀旧狂人","酒桌外交官","朋友圈诗人"],["出片狂","舞池霸王","安静美人","朋友圈诗人"],["安静美人","午夜谐星","捧场担当","酒桌外交官"],["酒蒙子","出片狂","真话刺客","怀旧狂人"],["酒桌玩咖","午夜谐星","酒桌判官","捧场担当"],["真话刺客","舞池霸王","一杯倒","酒桌玩咖"],["酒蒙子","夜宵侦察兵","朋友圈诗人","早退冠军"],["出片狂","舞池霸王","安静美人","酒桌外交官"],["断片绝缘体","舞池霸王","真话刺客","早退冠军"],["酒桌玩咖","午夜谐星","夜宵侦察兵","早退冠军"],["夜宵侦察兵","酒桌外交官","怀旧狂人","安静美人"],["酒蒙子","出片狂","朋友圈诗人","早退冠军"]];
+const P={
+"酒蒙子":["特曲晶彩花椒菠萝","对新味道保持好奇，愿意细尝、比较，也乐于分享发现。","酸爽明亮：花椒轻麻与菠萝果香，鲜明而有探索感。"],
+"真话刺客":["百调精酿白桃茉莉","表达有门槛，但开口时直接真诚；重要的话会在合适时刻说出来。","清甜柔和：白桃果香与茉莉花香相互衬托。"],
+"舞池霸王":["李梅梅桂花青梅冷萃","节奏和熟悉旋律容易点亮兴奋，常用动作表达快乐。","酸爽明亮：青梅酸香与桂花香气交叠。"],
+"早退冠军":["二曲薄荷柠檬苏打","对满足感和结束时机敏锐，知道何时尽兴，也懂得体面收尾。","清苦馥郁：薄荷与柠檬带来清凉、轻快的风味。"],
+"出片狂":["高光玫瑰荔枝马天尼","擅长捕捉现场光线与瞬间，希望把重要时刻认真留存。","清甜柔和：玫瑰与荔枝香气柔和交织。"],
+"午夜谐星":["黑盖蓝莓酸酒","善于用幽默化解尴尬，让紧张气氛重新松弛。","酸爽明亮：蓝莓果酸与清亮酒体相映。"],
+"酒桌玩咖":["百调精酿青梅","享受游戏与未知，越有挑战越容易投入。","酸爽明亮：青梅酸香清爽直接。"],
+"酒桌外交官":["百调精酿热带沙瓦","乐于连接不同的人，能自然把话题和气氛传递给整桌。","清苦馥郁：热带果香与清爽酸感交织。"],
+"安静美人":["特曲晶彩陈皮曼哈顿","不一定抢占话题，却能稳定陪伴别人，也享受热闹中的自在。","醇厚温润：陈皮清苦香气与醇厚酒体形成平衡。"],
+"捧场担当":["黑盖蜜桃乌梅宾治","看得见别人的努力，愿意给出具体、真诚的肯定。","清甜柔和：蜜桃甜香与乌梅酸甜相衬。"],
+"朋友圈诗人":["茗酿咖啡马天尼","容易从日常瞬间捕捉情绪与意义，喜欢为当下找到一句表达。","醇厚温润：咖啡香气与酒体融合，层次沉稳。"],
+"怀旧狂人":["窖龄桂花","对共同经历和熟悉细节有很强记忆，珍惜关系延续的仪式感。","醇厚温润：桂花香气带出温暖熟悉的气息。"],
+"一杯倒":["二曲西瓜薄荷","对身体感受敏锐，懂得及时放慢节奏，在陪伴中找到舒服的位置。","清甜柔和：西瓜清甜与薄荷清凉相遇。"],
+"断片绝缘体":["国窖橙香","重视过程和细节，能在热闹中保持清醒，愿意把经历完整记录。","醇厚温润：橙香明亮，与有厚度的酒体形成对照。"],
+"酒桌判官":["高光柠檬乌龙苏打","观察细致，重视规则与体验，能指出问题，也会给出具体判断。","清苦馥郁：柠檬清新与乌龙茶香交错。"],
+"夜宵侦察兵":["茗酿青瓜气泡","擅长发现聚会下一站，喜欢把热闹延续成温暖陪伴。","清苦馥郁：青瓜清香与气泡感带来清爽体验。"]
+};
+let a=[],i=0,friend=null,current="";
+const el=id=>document.getElementById(id);
+function page(id){document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));el(id).classList.add("on");scrollTo(0,0)}
+function render(){el("num").textContent="QUESTION "+String(i+1).padStart(2,"0")+" / 12";el("bar").style.width=(i/12*100)+"%";el("question").textContent=Q[i][0];el("options").innerHTML=Q[i][1].map((v,j)=>'<button class="opt" data-j="'+j+'"><b>'+String.fromCharCode(65+j)+'</b>'+v+'</button>').join("");document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{a.push(+b.dataset.j);i++;if(i<12)render();else result()})}
+function result(){let score={};a.forEach((v,n)=>{let k=K[n][v];score[k]=(score[k]||0)+1});current=Object.keys(score).sort((x,y)=>score[y]-score[x]||x.localeCompare(y,"zh"))[0];let p=P[current];el("name").textContent=current;el("drink").textContent="专属调酒灵感："+p[0];el("desc").textContent=p[1];el("scene").textContent="这次选择呈现的是你在跨年社交情境中的当下反应，不是固定不变的性格标签。";el("flavor").textContent=p[2];el("tags").innerHTML='<span class="tag">风味方向：'+p[2].split("：")[0]+'</span><span class="tag">本次匹配：'+score[current]+' / 3</span><span class="tag">跨年限定</span>';if(friend){let same=a.filter((v,n)=>v===friend[n]).length;el("matecard").hidden=false;el("mate").textContent="你们有 "+same+" 道题选择相同，答案相似度 "+Math.round(same/12*100)+"%。"+(same>=9?"你们反应节奏很接近，是同频型酒搭子。":same>=5?"既有共同频道，也有有趣差异，是互补型酒搭子。":"你们的选择反差鲜明，碰撞起来会很有新鲜感。")}page("result")}
+el("start").onclick=()=>{a=[];i=0;page("quiz");render()};el("again").onclick=()=>{a=[];i=0;friend=null;history.replaceState(null,"",location.pathname);el("matecard").hidden=true;page("home")};
+el("copy").onclick=async()=>{let p=P[current],t="我的跨年酒格是【"+current+"】！\n"+p[1]+"\n专属调酒灵感："+p[0]+"\n"+p[2]+"\n快来测测你的跨年酒格！";try{await navigator.clipboard.writeText(t);el("copy").textContent="已复制 ✓"}catch(e){prompt("复制以下内容",t)}};
+el("invite").onclick=async()=>{let code=a.map(v=>"ABCD"[v]).join(""),url=location.origin+location.pathname+"?mate="+code;try{await navigator.clipboard.writeText(url);el("invite").textContent="邀请链接已复制 ✓"}catch(e){prompt("复制邀请链接",url)}};
+let code=new URLSearchParams(location.search).get("mate");if(code&&/^[ABCD]{12}$/.test(code)){friend=[...code].map(x=>"ABCD".indexOf(x));el("start").textContent="接受邀请 · 测测我们的默契 ↗"}
+</script></body></html>
