@@ -97,25 +97,36 @@ body{background:#101a27;color:#fff5e5}
 @keyframes sparkle{to{opacity:1;transform:translateY(-22px) scale(1.3)}}
 @keyframes jarGlow{50%{filter:drop-shadow(0 0 18px #ff75b8)}}
 
+
+/* Pixel-art cocktail lounge: East-meets-West, matching the original bar scene */
+#bar.module{position:relative;isolation:isolate;padding:22px 16px 28px;border:3px solid #b77b4b;background:linear-gradient(rgba(12,20,33,.94),rgba(12,20,33,.96)),url('assets/pixel-newyear-bar.svg') center/cover fixed;box-shadow:7px 7px 0 #080f18}
+#bar.module:before{content:"";display:block;height:5px;background:repeating-linear-gradient(90deg,#ff65b5 0 12px,#4deeea 12px 24px,#d49a54 24px 36px);margin:-22px -16px 18px}
+#bar.module h2{color:#ffcf83;text-shadow:3px 3px 0 #592f3d;letter-spacing:.08em}
+#bar.module>p:first-of-type{color:#d9e2ff}
 .recipe-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
-.recipe{background:#202b49;border:1px solid #52668e;border-radius:12px;padding:0;overflow:hidden}
-.recipe summary{list-style:none;cursor:pointer;padding:14px 15px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:space-between}
+.recipe{background:#18263a;border:2px solid #b77b4b;border-radius:0;padding:0;overflow:hidden;box-shadow:4px 4px 0 #080f18}
+.recipe summary{list-style:none;cursor:pointer;padding:14px 13px;font-weight:800;color:#ffcf83;display:flex;align-items:center;justify-content:space-between;font-size:14px;letter-spacing:.02em}
 .recipe summary::-webkit-details-marker{display:none}
-.recipe summary:after{content:"＋";color:#4deeea;font-size:20px}
+.recipe summary:after{content:"＋";color:#4deeea;font-size:18px;text-shadow:2px 2px 0 #0a1421}
 .recipe[open] summary:after{content:"－"}
-.recipe-body{padding:0 15px 15px;color:#d9e2ff;font-size:13px;line-height:1.7}
-.recipe-meta{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 11px}
-.recipe-tag{font-size:11px;color:#4deeea;border:1px solid #4deeea66;border-radius:20px;padding:3px 8px}
-.recipe-body h4{color:#ff8dc9;margin:12px 0 4px;font-size:12px;letter-spacing:.08em}
-.recipe-body p{margin:4px 0}
-.personal-drink{border:2px solid #ff65b5;background:linear-gradient(135deg,#28345c,#3a315f);padding:16px;border-radius:14px;margin:14px 0 20px;box-shadow:4px 4px 0 #111a30}
-.personal-drink .eyebrow,.bar-toolbar{font-size:10px;letter-spacing:.16em;color:#4deeea}
-.personal-drink h3{font-size:21px;color:#fff;margin:7px 0}
-.personal-drink p{font-size:13px;color:#dce5ff;line-height:1.65}
+.recipe[open]{border-color:#4deeea}
+.recipe-body{padding:0 14px 15px;color:#e2e8fa;font-size:13px;line-height:1.75;border-top:1px dashed #647b91}
+.recipe-meta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 12px}
+.recipe-tag{font-size:11px;color:#4deeea;border:1px solid #4deeea;border-radius:0;padding:3px 7px;background:#122033}
+.recipe-body h4{color:#ff83c4;margin:12px 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.recipe-body p{margin:4px 0;color:#e2e8fa}
+.personal-drink{border:3px solid #ff65b5;background:#202b49;padding:16px;border-radius:0;margin:14px 0 22px;box-shadow:6px 6px 0 #080f18;position:relative}
+.personal-drink:after{content:"✦  HOUSE SPECIAL  ✦";display:block;text-align:right;color:#d49a54;font-size:9px;letter-spacing:.15em;margin-top:12px}
+.personal-drink .eyebrow{font-size:10px;letter-spacing:.16em;color:#4deeea}
+.personal-drink h3{font-size:21px;color:#ffcf83;margin:8px 0;text-shadow:2px 2px 0 #592f3d}
+.personal-drink p{font-size:13px;color:#e2e8fa;line-height:1.7}
 .personal-drink button{margin-top:8px}
-.bar-toolbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #58698b;padding:8px 2px}
+.bar-toolbar{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #b77b4b;padding:8px 2px;color:#4deeea;font-size:10px;letter-spacing:.16em}
 .bar-toolbar strong{color:#ff65b5}
+#bar .notice{border-left:3px solid #d49a54;padding:8px 10px;background:#17243a;color:#c6d0f5}
+#bar .btn{border-radius:0;box-shadow:4px 4px 0 #080f18}
 @media(min-width:650px){.recipe-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#bar.module{padding:18px 12px 24px}#bar.module:before{margin:-18px -12px 16px}}
 </style></head><body><main class="wrap"><div class="top"><b class="gold">酒格研究所 · NEW YEAR EDITION</b><span>VOL. 01</span></div>
 <section id="home" class="on"><div class="hero"><div class="eyebrow">A NIGHT TO REMEMBER</div><h1>今晚，<br>你是哪一格<span>？</span></h1><p>从第一轮碰杯到零点之后，十二个瞬间，记录你在朋友面前最自然的反应。测测你的跨年酒格，再找一个真正合拍的酒搭子。</p><div class="stamp"><b>测的不是酒量，是你的今晚状态。</b><div class="muted">12 道情境题 · 16 种酒格 · 好友默契测试</div></div><button class="btn" id="start">开启今晚的酒格档案 ↗</button><div class="actions"><button class="btn alt" onclick="page('friend')">好友匹配</button><button class="btn alt" onclick="page('bar')">专属调酒</button><button class="btn alt" onclick="page('capsule')">数字封藏</button></div><p class="muted">本测试仅供娱乐与互动，不构成心理测评或人格诊断。未成年人请勿饮酒。</p></div></section>
 <section id="quiz"><div class="progress"><i id="bar"></i></div><div class="qnum" id="num"></div><div class="question-art" id="questionArt"></div><h2 class="question" id="question"></h2><div class="options" id="options"></div></section>
