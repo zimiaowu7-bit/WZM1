@@ -127,6 +127,56 @@ body{background:#101a27;color:#fff5e5}
 #bar .btn{border-radius:0;box-shadow:4px 4px 0 #080f18}
 @media(min-width:650px){.recipe-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){#bar.module{padding:18px 12px 24px}#bar.module:before{margin:-18px -12px 16px}}
+
+/* SITE-WIDE ART DIRECTION: 16-bit pixel lounge, East meets West */
+:root{--bg:#101a27;--panel:#202b49;--gold:#d9a85d;--mint:#55d8cf;--muted:#c6d0f5}
+body{background-color:#101a27;background-image:linear-gradient(180deg,rgba(12,20,33,.86),rgba(12,20,33,.96)),url('assets/pixel-newyear-bar.svg');background-size:auto,cover;background-position:center top;background-attachment:fixed}
+section{image-rendering:pixelated}
+section.on{animation:pixelFade .18s steps(3,end)}
+@keyframes pixelFade{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
+.module,.card,.stamp,.recipe,.personal-drink,.capsule-ritual{border-radius:0!important}
+.btn,.opt,.seat,.flipcard,.memory-item,.shop,.message-preview,.chatline,.scorebox,.phone-lock,.mini-jar{border-radius:0!important}
+.btn,.opt,.seat,.flipcard,.memory-item{image-rendering:pixelated}
+#quiz{position:relative}
+#quiz .question{color:#fff4df;text-shadow:2px 2px 0 #17243b}
+#quiz .qnum{color:#55d8cf}
+#quiz .question-art{height:auto;min-height:210px;padding:0;border:3px solid #d9a85d;background:linear-gradient(rgba(12,20,33,.16),rgba(12,20,33,.4)),url('assets/pixel-newyear-bar.svg') center 53%/cover;box-shadow:6px 6px 0 #080f18;display:block}
+#quiz .scene{min-height:210px;padding:16px;background-color:rgba(17,29,48,.78);background-image:linear-gradient(rgba(16,26,43,.45),rgba(16,26,43,.72)),url('assets/pixel-newyear-bar.svg');background-size:cover;background-position:center 52%;border:2px solid #d9a85d;box-shadow:inset 0 0 0 3px #101a27,5px 5px 0 #080f18;color:#fff4df;position:relative}
+#quiz .scene:after{content:"";position:absolute;right:9px;top:9px;width:7px;height:7px;background:#ff65b5;box-shadow:-12px 0 #55d8cf,0 12px #d9a85d,-12px 12px #9b8cff;pointer-events:none}
+#quiz .scene-kicker{color:#55d8cf;text-shadow:1px 1px #101a27}
+#quiz .scene-title{color:#ffdc9a;text-shadow:2px 2px #17243b}
+#quiz .chatline{background:#273b58;border:2px solid #d9a85d;box-shadow:3px 3px 0 #101a27}
+#quiz .chatline:nth-child(even){background:#4c3868;border-color:#ff65b5}
+#quiz .seat-map:before{border-radius:0;background:#743c4b;border:4px solid #d9a85d;box-shadow:inset 0 0 0 5px #382c47}
+#quiz .seat{background:#244a5a;border:2px solid #55d8cf;box-shadow:3px 3px 0 #101a27;color:#fff}
+#quiz .tray{background:repeating-linear-gradient(90deg,transparent 0 18px,#d9a85d22 18px 20px)}
+#quiz .glass-pixel{clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);filter:drop-shadow(3px 3px 0 #101a27)}
+#quiz .scorebox{background:#18263b;border:2px solid #d9a85d;box-shadow:4px 4px 0 #101a27}
+#quiz .flipcard{border:3px solid #d9a85d;background:repeating-linear-gradient(90deg,#47336c 0 7px,#30294e 7px 14px);box-shadow:4px 4px 0 #101a27}
+#quiz .phone-lock{background:#111d31;border:4px solid #55d8cf;box-shadow:0 0 0 4px #d9a85d,5px 5px 0 #101a27}
+#quiz .count-number{color:#ffdc9a;text-shadow:4px 4px 0 #a53d72,7px 7px 0 #17243b}
+#quiz .mood-lights{border:2px solid #d9a85d;box-shadow:4px 4px 0 #101a27}
+#quiz .message-preview{background:#17243b;border:2px solid #55d8cf;box-shadow:4px 4px 0 #101a27}
+#quiz .shop{background:#354362;border:2px solid #d9a85d;box-shadow:0 -7px 0 #101a27,0 -13px 0 #d9a85d}
+#quiz .memory-item{background:#253855;border:2px solid #55d8cf;box-shadow:3px 3px 0 #101a27}
+#quiz .memory-item.selected{outline:3px solid #ff65b5;background:#533c68}
+#quiz .mini-jar{background:repeating-linear-gradient(90deg,#2b6676 0 7px,#398395 7px 14px);border:4px solid #d9a85d;box-shadow:4px 4px 0 #101a27}
+#quiz .options{gap:13px}
+#quiz .opt{background:linear-gradient(135deg,#21354c,#172538);border:2px solid #d9a85d;box-shadow:4px 4px 0 #080f18;color:#fff4df}
+#quiz .opt:hover,#quiz .opt.chosen{border-color:#ff65b5;background:#3b3154}
+#quiz .opt b{color:#55d8cf;border-color:#55d8cf}
+#result .card,#result .stamp{background:rgba(19,31,49,.96);border:2px solid #d9a85d;box-shadow:5px 5px 0 #080f18}
+#result .result-avatar{background:#1c2c43;border:3px solid #d9a85d;box-shadow:4px 4px 0 #080f18;image-rendering:pixelated}
+#result .resultname{color:#ffdc9a;text-shadow:3px 3px 0 #6b3454}
+#capsule .capsule-ritual{background:linear-gradient(rgba(16,26,43,.78),rgba(16,26,43,.88)),url('assets/pixel-newyear-bar.svg') center/cover;border:3px solid #d9a85d;box-shadow:6px 6px 0 #080f18}
+#capsule .ritual-jar{border-radius:0;background:repeating-linear-gradient(90deg,#397789 0 8px,#4d98a2 8px 16px);border:4px solid #d9a85d;box-shadow:4px 4px 0 #101a27}
+#capsule .ritual-cloth{background:#a9445d;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+#capsule .ritual-cord{border-radius:0;border:4px solid #ffcf64}
+#capsule .ritual-seal{border-radius:0;background:#b84455;border:3px solid #ffcf64}
+#capsule .ritual-stage{background:rgba(12,20,33,.28);border-bottom:2px dashed #d9a85d}
+#bar .recipe summary{background:repeating-linear-gradient(90deg,#18263a 0 24px,#1d2c43 24px 48px)}
+#bar .recipe-body{background:rgba(12,20,33,.35)}
+@media(max-width:520px){#quiz .scene{min-height:190px;padding:13px}#quiz .question-art{min-height:190px}}
 </style></head><body><main class="wrap"><div class="top"><b class="gold">酒格研究所 · NEW YEAR EDITION</b><span>VOL. 01</span></div>
 <section id="home" class="on"><div class="hero"><div class="eyebrow">A NIGHT TO REMEMBER</div><h1>今晚，<br>你是哪一格<span>？</span></h1><p>从第一轮碰杯到零点之后，十二个瞬间，记录你在朋友面前最自然的反应。测测你的跨年酒格，再找一个真正合拍的酒搭子。</p><div class="stamp"><b>测的不是酒量，是你的今晚状态。</b><div class="muted">12 道情境题 · 16 种酒格 · 好友默契测试</div></div><button class="btn" id="start">开启今晚的酒格档案 ↗</button><div class="actions"><button class="btn alt" onclick="page('friend')">好友匹配</button><button class="btn alt" onclick="page('bar')">专属调酒</button><button class="btn alt" onclick="page('capsule')">数字封藏</button></div><p class="muted">本测试仅供娱乐与互动，不构成心理测评或人格诊断。未成年人请勿饮酒。</p></div></section>
 <section id="quiz"><div class="progress"><i id="bar"></i></div><div class="qnum" id="num"></div><div class="question-art" id="questionArt"></div><h2 class="question" id="question"></h2><div class="options" id="options"></div></section>
